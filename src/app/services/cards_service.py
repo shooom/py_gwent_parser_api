@@ -1,33 +1,48 @@
 from typing import Optional
 
+import logging
 from fastapi import HTTPException
 
 from src.app.clients.gwent_client import GwentClient
+from src.app.models.cards import CardModel
 from src.app.schemas.cards import CardSource
+from src.app.services.cards_repository import cards_repository as default_repo
+from src.app.services.category_repository import category_repository as default_category_repo
+from src.app.services.card_mapping import map_card_source_to_model
+from src.app.services.category_service import fill_categories as fill_categories_util
+
+logger = logging.getLogger(__name__)
 
 _client = GwentClient()
 
 
 class CardService:
-    def __init__(self, client: Optional[GwentClient] = None, repository=None):
-        from src.app.services.cards_repository import cards_repository as default_repo
+    def __init__(
+            self,
+            client: Optional[GwentClient] = None,
+            card_repo=None,
+            category_repo=None):
+
         self._client = client or GwentClient()
-        self._repo = repository or default_repo
+        self._card_repo = card_repo or default_repo
+        self._category_repo = category_repo or default_category_repo
 
     def get_original_card_by_id(self, card_id: int) -> CardSource:
-        """Fetches the original card from the external source and stores it in the repository."""
         source = self._client.get_card_source(card_id)
-        card = CardSource(**source)
-        self._repo.put(card)
-        return card
+        card_source = CardSource(**source)
 
-    def get_card_by_id(self, card_id: int) -> CardSource:
-        """Returns card by id from the repository, if absent tries to load it; if still not found -> 404."""
-        cached: Optional[CardSource] = self._repo.get(card_id)
+        fill_categories_util(card_source)
+        card_model = map_card_source_to_model(card_source)
+        self._card_repo.put(card_model)
+
+        return card_source
+
+    def get_card_by_id(self, card_id: int) -> CardModel:
+        cached: Optional[CardModel] = self._card_repo.get(card_id)
         if cached is not None:
             return cached
         try:
-            return self.get_original_card_by_id(card_id)
+            self.get_original_card_by_id(card_id)
+            return self._card_repo.get(card_id)
         except Exception:
-            # Normalize any not-found or client errors to 404 per requirements
             raise HTTPException(status_code=404, detail="Card not found")

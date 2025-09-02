@@ -34,7 +34,7 @@ class CardSource(BaseModel):
     availability: int
     category_names: List[int]
     type: int
-    primary_category_id: int
+    primary_category_id: Optional[int] = None
     secondary_factions: List[int] = []
     armour: int
     translations: Dict[str, TranslationEntry]
