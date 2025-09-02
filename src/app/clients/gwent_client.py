@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import httpx
 
@@ -19,3 +19,22 @@ class GwentClient:
             raise ValueError("Card not found")
         card = payload[0]
         return card["_source"]
+
+    def _search_sources(self, params: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Internal helper to query the GWENT API and extract a list of _source dicts."""
+        resp = httpx.get(f"{self.BASE_URL}{self.SEARCH_PATH}", params=params, timeout=self._timeout)
+        resp.raise_for_status()
+        payload = resp.json() or []
+        return [item.get("_source") for item in payload if item.get("_source")]
+
+    def search_by_availability(self, availability: int) -> List[Dict[str, Any]]:
+        """Fetch cards for given availability in a single request.
+        Returns a list of "_source" dicts as provided by the API.
+        """
+        return self._search_sources({"availability": availability})
+
+    def search_by_type(self, card_type: int) -> List[Dict[str, Any]]:
+        """Fetch cards for a given type in a single request (e.g., leaders = CardType.LEADER.gwent_number).
+        Returns a list of "_source" dicts as provided by the API.
+        """
+        return self._search_sources({"type": card_type})
