@@ -1,0 +1,37 @@
+from typing import List
+
+from pydantic import BaseModel, Field
+
+from src.app.models.cards import CardModel
+
+
+class ImportDeckRequest(BaseModel):
+    guide_id: int
+
+
+class Faction(BaseModel):
+    gwent_name: str = Field(alias="slug")
+
+
+class DeckPartWithId(BaseModel):
+    id: int
+
+class GwentDeck(BaseModel):
+    faction: Faction
+    leader: DeckPartWithId
+    stratagem: DeckPartWithId
+    cards: List[int] = Field(alias="srcCardTemplates")
+
+class GwentGuide(BaseModel):
+    guide_id: int = Field(alias="id")
+    name: str
+    deck: GwentDeck
+    invalid: bool = False
+
+class DeckResponse(BaseModel):
+    id: int = None
+    name: str
+    faction: str
+    leader: CardModel
+    stratagem: CardModel
+    cards: List[CardModel]

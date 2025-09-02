@@ -1,4 +1,4 @@
-from typing import Optional, Dict
+from typing import Optional, Dict, Iterable, List
 
 import logging
 from fastapi import HTTPException
@@ -117,3 +117,6 @@ class CardService:
             "processed": total_processed,
             "availability": availability_counts,
         }
+
+    def get_cards_by_ids(self, card_ids: Iterable[int]) -> List[CardModel]:
+        return self._card_repo.get_by_list_ids(card_ids)

@@ -68,3 +68,10 @@ class Availability(GwentEnumMixin, Enum):
     SACRED_AND_PROFANE = (18, "Sacred and Profane")
     CLAW_AND_DAGGER = (19, "Claw and Dagger")
 
+
+class DeckRules(Enum):
+    MIN_CARDS = 25
+    MIN_UNITS = 13
+    # Originally each deck has max 150 provision + provision from that leader. But for now we set it to 170.
+    MAX_PROVISIONS = 170
+
