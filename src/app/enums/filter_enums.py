@@ -72,6 +72,6 @@ class Availability(GwentEnumMixin, Enum):
 class DeckRules(Enum):
     MIN_CARDS = 25
     MIN_UNITS = 13
-    # Originally each deck has max 150 provision + provision from that leader. But for now we set it to 170.
+    # Originally each deck has max 150 provision + provision from the leader. But for now we set it to 170.
     MAX_PROVISIONS = 170
 

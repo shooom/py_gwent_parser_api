@@ -6,7 +6,7 @@ from src.app.models.cards import CardModel
 
 
 class ImportDeckRequest(BaseModel):
-    guide_id: int
+    guide_id: int = Field(description="Put any existed guide id here")
 
 
 class Faction(BaseModel):

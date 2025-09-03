@@ -1,7 +1,7 @@
 from typing import Optional, Dict, Iterable, List
 
 import logging
-from fastapi import HTTPException
+from src.app.core.exceptions import NotFoundError
 
 from src.app.clients.gwent_client import GwentClient
 from src.app.enums.filter_enums import Availability, CardType
@@ -81,7 +81,7 @@ class CardService:
             self.get_original_card_by_id(card_id)
             return self._card_repo.get(card_id)
         except Exception:
-            raise HTTPException(status_code=404, detail="Card not found")
+            raise NotFoundError(resource="Card", id=card_id)
 
     def refresh_all(self, force_update: bool = False) -> Dict[str, object]:
         """Iterate over all Availability values, fetch, map, and save cards.

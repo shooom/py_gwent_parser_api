@@ -1,10 +1,12 @@
 from typing import Optional
 
 from src.app.clients.gwent_client import GwentClient
+from src.app.core.exceptions import DeckModelValidationError, NotFoundError
 from src.app.models.decks import DeckModel
 from src.app.schemas.decks import GwentGuide, DeckResponse
+from src.app.enums.filter_enums import Faction
 from src.app.services.cards_service import CardService
-from src.app.services.deck_repository import deck_repository as default_repo, deck_repository
+from src.app.services.deck_repository import deck_repository as default_repo
 from src.app.services.deck_validator import DeckValidator
 
 
@@ -17,14 +19,33 @@ class DeckService:
         self._validator = DeckValidator(self._cards)
 
     def create(self, deck: DeckModel) -> DeckModel:
+        # Validate DeckModel-specific inputs at service level
+        self._validate_model_input(deck)
+
         # Build a DeckResponse view to validate with already fetched cards
         deck_view = self._deck_view(deck)
         self._validator.validate_view(deck_view)
         return self._repo.put(deck)
 
+    def _validate_model_input(self, deck: DeckModel) -> None:
+        """Service-level validations complementing Pydantic's checks.
+        Raises DeckModelValidationError with readable messages.
+        """
+        # faction not empty and must be a valid Faction
+        if not deck.faction or not str(deck.faction).strip():
+            raise DeckModelValidationError("faction must be provided")
+
+        valid_factions = {member.gwent_name for member in Faction}
+        if deck.faction not in valid_factions:
+            raise DeckModelValidationError(
+                f"faction must be one of: {sorted(valid_factions)}")
+
     def import_by_guide_id(self, deck_id: int) -> DeckModel:
         # fetch and normalize using a client
-        guide = self._client.fetch_deck(deck_id)
+        try:
+            guide = self._client.fetch_deck(deck_id)
+        except Exception:
+            raise NotFoundError(resource="Deck", id=deck_id)
         deck_model = self._normalize_external_deck(guide)
         # validate and save
         deck_view = self._deck_view(deck_model)
