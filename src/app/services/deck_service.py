@@ -18,6 +18,17 @@ class DeckService:
         self._cards = card_service or CardService()
         self._validator = DeckValidator(self._cards)
 
+    def get_deck_by_id(self, deck_id: int) -> DeckModel:
+        deck = self._repo.get(deck_id)
+        if deck is None:
+            raise NotFoundError(resource="Deck", id=deck_id)
+        return deck
+
+    def get_deck_view_by_id(self, deck_id: int) -> DeckResponse:
+        deck = self.get_deck_by_id(deck_id)
+        view = self._deck_view(deck)
+        return view
+
     def create(self, deck: DeckModel) -> DeckModel:
         # Validate DeckModel-specific inputs at service level
         self._validate_model_input(deck)
@@ -54,6 +65,7 @@ class DeckService:
 
     def _deck_view(self, deck: DeckModel) -> DeckResponse:
         return DeckResponse(
+            id=deck.id or None,
             name=deck.name,
             faction=deck.faction,
             leader=self._cards.get_card_by_id(deck.leader_id),

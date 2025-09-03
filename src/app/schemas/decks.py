@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -29,7 +29,7 @@ class GwentGuide(BaseModel):
     invalid: bool = False
 
 class DeckResponse(BaseModel):
-    id: int = None
+    id: Optional[int] = None
     name: str
     faction: str
     leader: CardModel
