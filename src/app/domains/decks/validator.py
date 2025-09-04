@@ -3,10 +3,10 @@ from typing import List
 import logging
 
 from src.app.core.exceptions import DeckValidationError
+from src.app.domains.cards.model import CardModel
+from src.app.domains.decks.schemas import DeckResponse
 from src.app.enums.filter_enums import CardType, DeckRules, Faction
-from src.app.services.cards_service import CardService
-from src.app.models.cards import CardModel
-from src.app.schemas.decks import DeckResponse
+from src.app.domains.cards.service import CardService
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,8 @@ class DeckValidator:
     def _check_provisions(self, cards: List[CardModel]) -> None:
         total_prov = sum(c.provisions_cost for c in cards)
         if total_prov > DeckRules.MAX_PROVISIONS.value:
-            raise DeckValidationError(f"Total provision cost must be ≤ {DeckRules.MAX_PROVISIONS.value} (Now it is {total_prov})")
+            raise DeckValidationError(
+                f"Total provision cost must be ≤ {DeckRules.MAX_PROVISIONS.value} (Now it is {total_prov})")
 
     def _validate_leader_view(self, deck_faction: str, leader: CardModel) -> None:
         if leader.type != CardType.LEADER.gwent_name:

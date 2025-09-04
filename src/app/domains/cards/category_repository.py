@@ -26,4 +26,5 @@ class CategoryRepository:
         with self._lock:
             return dict(self._store)
 
+
 category_repository = CategoryRepository()

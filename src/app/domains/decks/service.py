@@ -2,12 +2,12 @@ from typing import Optional
 
 from src.app.clients.gwent_client import GwentClient
 from src.app.core.exceptions import DeckModelValidationError, NotFoundError
-from src.app.models.decks import DeckModel
-from src.app.schemas.decks import GwentGuide, DeckResponse
+from src.app.domains.decks.model import DeckModel
+from src.app.domains.decks.schemas import DeckResponse, GwentGuide
 from src.app.enums.filter_enums import Faction
-from src.app.services.cards_service import CardService
-from src.app.services.deck_repository import deck_repository as default_repo
-from src.app.services.deck_validator import DeckValidator
+from src.app.domains.cards.service import CardService
+from src.app.domains.decks.repository import deck_repository as default_repo
+from src.app.domains.decks.validator import DeckValidator
 
 
 class DeckService:

@@ -1,7 +1,7 @@
 from threading import RLock
-from typing import Dict, Optional, List, Iterable
+from typing import Dict, Optional, List
 
-from src.app.models.cards import CardModel
+from src.app.domains.cards.model import CardModel
 
 
 class InMemoryCardsRepository:

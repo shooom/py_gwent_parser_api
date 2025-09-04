@@ -1,9 +1,10 @@
 from typing import Dict
 
+from src.app.domains.cards.model import CardModel, TranslationEmbeddedModel
+from src.app.domains.cards.schemas import CardSource
 from src.app.enums.filter_enums import RarityEnum, CardGroupEnum, Faction, CardType, Availability
-from src.app.models.cards import CardModel, TranslationEmbeddedModel
-from src.app.schemas.cards import CardSource
-from src.app.services.category_repository import category_repository
+
+from src.app.domains.cards.category_repository import category_repository
 
 
 def _safe_enum_name(enum_cls, number: int) -> str:

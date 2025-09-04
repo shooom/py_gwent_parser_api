@@ -1,8 +1,8 @@
 import logging
 from typing import Dict
 
-from src.app.schemas.cards import CardSource
-from src.app.services.category_repository import category_repository
+from src.app.domains.cards.category_repository import category_repository
+from src.app.domains.cards.schemas import CardSource
 
 logger = logging.getLogger(__name__)
 

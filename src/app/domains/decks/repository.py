@@ -1,6 +1,6 @@
 from typing import Dict, Optional
 
-from src.app.models.decks import DeckModel
+from src.app.domains.decks.model import DeckModel
 
 
 class DeckRepository:

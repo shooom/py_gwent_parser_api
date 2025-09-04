@@ -55,3 +55,8 @@ class CardSearchResult(BaseModel):
     id: str = Field(alias="_id")
     score: str = Field(alias="_score")
     source: CardSource = Field(alias="_source")
+
+
+class RefreshSummary(BaseModel):
+    processed: int
+    availability: Dict[str, int]

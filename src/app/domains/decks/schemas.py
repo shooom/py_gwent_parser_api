@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
-from src.app.models.cards import CardModel
+from src.app.domains.cards.model import CardModel
 
 
 class ImportDeckRequest(BaseModel):
@@ -16,17 +16,20 @@ class Faction(BaseModel):
 class DeckPartWithId(BaseModel):
     id: int
 
+
 class GwentDeck(BaseModel):
     faction: Faction
     leader: DeckPartWithId
     stratagem: DeckPartWithId
     cards: List[int] = Field(alias="srcCardTemplates")
 
+
 class GwentGuide(BaseModel):
     guide_id: int = Field(alias="id")
     name: str
     deck: GwentDeck
     invalid: bool = False
+
 
 class DeckResponse(BaseModel):
     id: Optional[int] = None

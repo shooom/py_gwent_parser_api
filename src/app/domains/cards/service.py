@@ -5,16 +5,14 @@ from src.app.core.exceptions import NotFoundError
 
 from src.app.clients.gwent_client import GwentClient
 from src.app.enums.filter_enums import Availability, CardType
-from src.app.models.cards import CardModel
-from src.app.schemas.cards import CardSource
-from src.app.services.cards_repository import cards_repository as default_repo
-from src.app.services.category_repository import category_repository as default_category_repo
-from src.app.services.card_mapping import map_card_source_to_model
-from src.app.services.category_service import fill_categories as fill_categories_util
+from src.app.domains.cards.model import CardModel
+from src.app.domains.cards.schemas import CardSource
+from src.app.domains.cards.repository import cards_repository as default_repo
+from src.app.domains.cards.category_repository import category_repository as default_category_repo
+from src.app.domains.cards.mapping import map_card_source_to_model
+from src.app.domains.cards.category_service import fill_categories as fill_categories_util
 
 logger = logging.getLogger(__name__)
-
-_client = GwentClient()
 
 
 class CardService:

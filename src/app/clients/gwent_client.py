@@ -1,6 +1,6 @@
 from typing import Any, Dict, List
 
-from src.app.schemas.decks import GwentGuide
+from src.app.domains.decks.schemas import GwentGuide
 
 import httpx
 
